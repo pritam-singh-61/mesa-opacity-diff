@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesa-opacity-diff"
+version = "0.1.0"
+description = "Compare sets of low-temperature opacity tables (MESA lowT format or Ferguson et al. 2005 layout)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Pritam Singh"}]
+requires-python = ">=3.9"
+dependencies = [
+	"numpy>=1.24",
+	"pandas>=2.0",
+	"scipy>=1.10",
+	"matplotlib>=3.7",
+	"agbtools @ git+https://github.com/pritam-singh-61/agbtools@v0.1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/pritam-singh-61/mesa-opacity-diff"
+Issues = "https://github.com/pritam-singh-61/mesa-opacity-diff/issues"
+
+[project.scripts]
+opacity-diff = "opacity_diff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
